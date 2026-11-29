@@ -407,7 +407,7 @@ if(platform!=='web'){
    assert.equal(bytes.length,36,label);
    assert.equal(((bytes[0]&63)<<2)|(bytes[1]>>6)|((bytes[1]&63)<<8),2027,label);
    assert.equal(bytes.subarray(2,34).toString('hex'),account,label);
-   const checksum=createHash('blake2b512').update(Buffer.concat([Buffer.from('SS58PRE'),bytes.subarray(0,34)])).digest().subarray(0,2);
+   const checksum=createHash('blake2b512').update(Buffer.concat([Buffer.from([0x53,0x53,0x35,0x38,0x50,0x52,0x45]),bytes.subarray(0,34)])).digest().subarray(0,2);
    assert.ok(checksum.equals(bytes.subarray(34)),label);
   }
  });
