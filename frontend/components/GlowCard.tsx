@@ -1,4 +1,4 @@
-// 提供可选金色或蓝色悬停光晕的内容卡片。
+// 提供可选金色或蓝色悬停光晕的内容卡片。 / Provide content cards with an optional gold or blue hover glow.
 
 import { type ReactNode } from 'react'
 

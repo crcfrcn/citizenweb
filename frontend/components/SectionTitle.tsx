@@ -1,4 +1,4 @@
-// 渲染带副标题和说明的通用章节标题。
+// 渲染带副标题和说明的通用章节标题。 / Render a shared section heading with subtitle and description.
 
 interface SectionTitleProps {
   subtitle: string

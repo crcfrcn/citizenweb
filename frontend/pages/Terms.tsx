@@ -1,4 +1,4 @@
-// 展示公民服务的使用条款和责任约定。
+// 展示公民服务的使用条款和责任约定。 / Display Citizen service terms of use and responsibility provisions.
 
 import SectionTitle from '../components/SectionTitle'
 
@@ -19,7 +19,7 @@ function TermsSection({ title, children }: TermsSectionProps) {
 export default function Terms() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-20 md:py-24">
-      {/* 官网、App Store 和应用内入口共用唯一用户协议，禁止形成互相冲突的内容授权口径。 */}
+      {/* 官网、App Store 和应用内入口共用唯一用户协议，禁止形成互相冲突的内容授权口径。 / The website, App Store, and in-app entry points share one user agreement without conflicting content-authorization terms. */}
       <SectionTitle
         subtitle="服务与内容规则"
         title="公民与公民钱包用户协议"

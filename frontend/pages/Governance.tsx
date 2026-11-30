@@ -1,4 +1,4 @@
-// 介绍治理机构、权力分工和链上投票机制。
+// 介绍治理机构、权力分工和链上投票机制。 / Introduce governance institutions, separation of powers, and on-chain voting.
 
 import SectionTitle from '../components/SectionTitle'
 import GlowCard from '../components/GlowCard'
@@ -97,7 +97,7 @@ const proposalTypes = [
 export default function Governance() {
   return (
     <>
-      {/* Hero */}
+      {/* 首屏主视觉 / Hero */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/3 top-0 h-[500px] w-[600px] rounded-full bg-gold-500/6 blur-3xl" />
@@ -114,7 +114,7 @@ export default function Governance() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
 
-      {/* Three Tiers */}
+      {/* 三层治理 / Three Tiers */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle subtitle="投票分类" title="投票引擎" />
         <div className="grid gap-8 md:grid-cols-2">
@@ -140,7 +140,7 @@ export default function Governance() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Voting Rules */}
+      {/* 投票规则 / Voting Rules */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle subtitle="投票规则" title="链上治理基本规则" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -158,7 +158,7 @@ export default function Governance() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Proposal Types */}
+      {/* 提案类型 / Proposal Types */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle
           subtitle="提案类型"

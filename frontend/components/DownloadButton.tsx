@@ -1,8 +1,8 @@
-// 展示产品下载选项，查询各平台最新公民链正式版并解析安装包链接。
+// 展示产品下载选项，查询各平台最新公民链正式版并解析安装包链接。 / Display product download options, query the latest CitizenChain releases per platform, and resolve installation-package links.
 
 import { useState } from 'react'
 
-/** 移动端仅由官网提供商店入口；公民链节点从 GitHub 正式 Release 直接下载。 */
+/** 移动端仅由官网提供商店入口；公民链节点从 GitHub 正式 Release 直接下载。 / For mobile apps, the website provides only store links; download CitizenChain nodes directly from production GitHub Releases. */
 export type CitizenChainPlatform = 'macos' | 'windows' | 'linux-arm' | 'linux-amd'
 export type DownloadOption =
   | { label: string; kind: 'store'; url?: string }
@@ -23,7 +23,7 @@ type GitHubRelease = {
   assets: { name: string; state: string; browser_download_url: string }[]
 }
 
-/** 每个平台取发布时间最新的正式 Release，安装包由 GitHub 直接交付。 */
+/** 每个平台取发布时间最新的正式 Release，安装包由 GitHub 直接交付。 / Select the latest published release for each platform, with installation packages delivered directly by GitHub. */
 async function resolveCitizenChainDownload(platform: CitizenChainPlatform, request: typeof fetch = fetch): Promise<string> {
   const { stem, extension } = chainFiles[platform]
   const prefix = `公民链·${stem}·v`
@@ -63,7 +63,7 @@ async function resolveCitizenChainDownload(platform: CitizenChainPlatform, reque
 }
 
 interface DownloadButtonProps {
-  /** 无障碍标签，标明所属产品，如「CitizenApp」。 */
+  /** 无障碍标签，标明所属产品，如「CitizenApp」。 / Accessibility label identifying the owning product, such as CitizenApp. */
   productLabel: string
   options: DownloadOption[]
 }
@@ -98,7 +98,7 @@ export default function DownloadButton({ productLabel, options }: DownloadButton
         className="flex items-center gap-1 text-xl font-bold text-gold-400 transition-colors hover:text-gold-300"
       >
         下载
-        {/* 折线 chevron(非实心三角):收起指向下,展开旋转 180° 指向上。死规则禁 ▶▼ 实心三角。 */}
+        {/* 折线 chevron(非实心三角):收起指向下,展开旋转 180° 指向上。死规则禁 ▶▼ 实心三角。 / Use an outlined chevron, not a filled triangle: point down when collapsed and rotate 180 degrees upward when expanded. Filled triangles are forbidden. */}
         <span className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true">
           <svg viewBox="0 0 12 12" width="12" height="12" className="block">
             <polyline
@@ -115,7 +115,7 @@ export default function DownloadButton({ productLabel, options }: DownloadButton
 
       {open && (
         <>
-          {/* 点击菜单外任意处关闭。 */}
+          {/* 点击菜单外任意处关闭。 / Close when clicking anywhere outside the menu. */}
           <div className="fixed inset-0 z-40" aria-hidden="true" onClick={() => setOpen(false)} />
           <div
             role="menu"

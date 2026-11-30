@@ -1,4 +1,4 @@
-// 验证官网正式资产、归档与发布准备的真实性及异常处理。
+// 验证官网正式资产、归档与发布准备的真实性及异常处理。 / Verify the authenticity of website release assets, archives, and publication preparation, including error handling.
 
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +26,7 @@ test('官方tar解包拒绝链接和父目录成员',t=>{
 });
 test('损坏归档不会变成空的成功产物',()=>{assert.throws(()=>inspectPackage(Buffer.from('invalid archive'),Buffer.from('{}'),Buffer.from(''),'1.0.12','a'.repeat(40)));});
 
-// 发布测试使用自有合成正式包，归档生成与模拟部署均不进入发布执行文件。
+// 发布测试使用自有合成正式包，归档生成与模拟部署均不进入发布执行文件。 / Publication tests use owned synthetic release packages; archive generation and simulated deployment never enter the publication executable.
 const workflow='.github/workflows/web.yml';
 const wranglerLock={version:'4.121.0',resolved:'https://registry.npmjs.org/wrangler/-/wrangler-4.121.0.tgz',integrity:'sha512-fixture'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -124,7 +124,7 @@ else{const data=JSON.parse(readFileSync(join(root,'responses.json'))),url=new UR
   for(const row of rows)assert.deepEqual(Object.keys(row).sort(),['accessLevel','description','format','kind','name']);
   assert.equal(rows.some(row=>Object.hasOwn(row,'value')),false);
  });
- // 本产品上传回归使用已存在的合成正式包；所有云读取与工具调用均由本用例模拟。
+ // 本产品上传回归使用已存在的合成正式包；所有云读取与工具调用均由本用例模拟。 / Upload regression tests use an existing synthetic release package; this test mocks every cloud read and tool invocation.
  async function pagesExecutionFixture(t){
   const base=fileURLToPath(new URL('../target/publish/web/',import.meta.url));await mkdir(base,{recursive:true});
   const work=await realpath(await mkdtemp(join(base,'123456789-')));t.after(()=>rm(work,{recursive:true,force:true}));
@@ -172,7 +172,7 @@ else{const data=JSON.parse(readFileSync(join(root,'responses.json'))),url=new UR
 
 
 
-// 官网发布准备只读成功包与当前生产状态，不调用编译、上传或改变生产轨道。
+// 官网发布准备只读成功包与当前生产状态，不调用编译、上传或改变生产轨道。 / Website publication preparation only reads successful packages and current production state, without building, uploading, or changing production state.
 test('发布文件独立准备同一正式候选和前一生产部署，错误状态明确失败',async()=>{
  const source=fixture(),credentials={account:'1'.repeat(32),token:'synthetic-pages-credential'};
  const previous={id:'00000000-0000-4000-8000-000000000001',project_name:'citizenweb',environment:'production',latest_stage:{status:'success'}};
@@ -183,7 +183,7 @@ test('发布文件独立准备同一正式候选和前一生产部署，错误�
  await assert.rejects(preparePublish({credentials,publicationRequest:source.request,request:async()=>new Response(null,{status:403})}),/HTTP 403/u);
 });
 
-// 官网动作15业务金标归本产品；原生宿主不维护这套业务编码和字段规则。
+// 官网动作15业务金标归本产品；原生宿主不维护这套业务编码和字段规则。 / The product owns golden business fixtures for website action 15; the native host maintains no duplicate business encoding or field rules.
 test('官网动作15字节金标、产品平台和准确Tag保持',async()=>{
  const candidate={proof:{product_id:'citizenweb',delivery_channel:'web',version:'1.2.3',tag:'公民官网·Web·v1.2.3',source_sha:'a'.repeat(40),assets:[{name:'citizenweb-web-v1.2.3.tgz',sha256:'b'.repeat(64)}]},previousID:'00000000-0000-4000-8000-000000000001'};
  const context={expires_at:1800000000,nonce:'11'.repeat(32)};

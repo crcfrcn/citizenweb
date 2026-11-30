@@ -1,4 +1,4 @@
-// 介绍公民链技术栈、业务模块及网络架构。
+// 介绍公民链技术栈、业务模块及网络架构。 / Introduce the CitizenChain technology stack, business modules, and network architecture.
 
 import SectionTitle from '../components/SectionTitle'
 import GlowCard from '../components/GlowCard'
@@ -106,7 +106,7 @@ const bottomNodeTypes = [
 export default function Technology() {
   return (
     <>
-      {/* Hero */}
+      {/* 首屏主视觉 / Hero */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/4 top-0 h-[500px] w-[600px] rounded-full bg-navy-500/10 blur-3xl" />
@@ -123,7 +123,7 @@ export default function Technology() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
 
-      {/* Tech Stack */}
+      {/* 技术栈 / Tech Stack */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle subtitle="技术栈" title="核心技术选型" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -138,7 +138,7 @@ export default function Technology() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Runtime Pallets */}
+      {/* 运行时 Pallet 模块 / Runtime Pallets */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle
           subtitle="运行时模块"
@@ -158,14 +158,14 @@ export default function Technology() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Node Architecture */}
+      {/* 节点架构 / Node Architecture */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle
           subtitle="节点体系"
           title="五类节点架构"
           description="从国家级权威节点到公民全节点，构成完整的去中心化网络拓扑。"
         />
-        {/* Top row: 全节点 + 轻节点 (centered) */}
+        {/* Top row: 全节点 + 轻节点 (centered) / Top row: full node and light node, centered. */}
         <div className="mx-auto grid max-w-3xl gap-6 md:grid-cols-2">
           {topNodeTypes.map((n) => (
             <GlowCard key={n.type} glow="gold" className="flex flex-col">
@@ -182,7 +182,7 @@ export default function Technology() {
             </GlowCard>
           ))}
         </div>
-        {/* Bottom row: 国家储委会 / 省储委会 / 省储行 */}
+        {/* Bottom row: 国家储委会 / 省储委会 / 省储行 / Bottom row: National Reserve Committee / Provincial Reserve Committee / Provincial Reserve Bank. */}
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {bottomNodeTypes.map((n) => (
             <GlowCard key={n.type} glow="gold" className="flex flex-col">
@@ -201,7 +201,7 @@ export default function Technology() {
         </div>
       </section>
 
-      {/* Consensus */}
+      {/* 共识 / Consensus */}
       <section className="border-t border-white/10 bg-gradient-to-b from-navy-900/40 to-navy-950 py-24">
         <div className="mx-auto max-w-5xl px-6">
           <SectionTitle

@@ -1,4 +1,4 @@
-// 介绍公民体系的理念、目标及核心价值。
+// 介绍公民体系的理念、目标及核心价值。 / Introduce the Citizen ecosystem philosophy, goals, and core values.
 
 import SectionTitle from '../components/SectionTitle'
 import GlowCard from '../components/GlowCard'
@@ -41,7 +41,7 @@ const orgStructure = [
 export default function About() {
   return (
     <>
-      {/* Hero */}
+      {/* 首屏主视觉 / Hero */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-b from-gold-500/8 to-transparent blur-3xl" />
@@ -57,7 +57,7 @@ export default function About() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
 
-      {/* Five Principles */}
+      {/* 五项原则 / Five Principles */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle
           subtitle="核心理念"
@@ -80,7 +80,7 @@ export default function About() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Organization Structure */}
+      {/* 组织结构 / Organization Structure */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle
           subtitle="组织架构"
@@ -105,7 +105,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Mission */}
+      {/* 使命 / Mission */}
       <section className="border-t border-white/10 bg-gradient-to-b from-navy-900/40 to-navy-950 py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <h2 className="text-3xl font-bold text-white md:text-4xl">我们的使命</h2>

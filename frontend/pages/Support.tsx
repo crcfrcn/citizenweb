@@ -1,4 +1,4 @@
-// 展示支持渠道、使用帮助和常见问题。
+// 展示支持渠道、使用帮助和常见问题。 / Display support channels, usage guidance, and frequently asked questions.
 
 import SectionTitle from '../components/SectionTitle'
 
@@ -24,7 +24,7 @@ const supportItems = [
 export default function Support() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-20 md:py-24">
-      {/* 本页作为 App Store 技术支持 URL，不接收或要求用户提交任何钱包根机密。 */}
+      {/* 本页作为 App Store 技术支持 URL，不接收或要求用户提交任何钱包根机密。 / This page is the App Store technical-support URL and never accepts or requests wallet root secrets. */}
       <SectionTitle
         subtitle="产品支持"
         title="公民产品技术支持"

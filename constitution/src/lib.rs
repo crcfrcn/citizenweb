@@ -1,4 +1,4 @@
-//! 实现宪法正文Worker，校验链来源并通过R2缓存和共享租约控制回源。
+//! 实现宪法正文Worker，校验链来源并通过R2缓存和共享租约控制回源。 / Implement the constitution-text Worker, validating chain provenance and controlling origin fetches with R2 caching and a shared lease.
 
 #![cfg(any(test, target_arch = "wasm32"))]
 
@@ -8,7 +8,7 @@ use std::borrow::Cow;
 
 const DAY: u64 = 86_400_000;
 const LEASE: u64 = 30_000;
-// 对齐公民链锁定 SDK 的默认 RPC 响应上限。
+// 对齐公民链锁定 SDK 的默认 RPC 响应上限。 / Match the default RPC response limit in the SDK pinned by CitizenChain.
 const LIMIT: usize = 15 * 1024 * 1024;
 
 fn cache_age(uploaded: u64, now: u64) -> Option<u64> {
@@ -214,7 +214,7 @@ mod pages {
         init.set_method("POST");
         init.set_headers_headers(&headers);
         init.set_body(&QUERY.into());
-        // Workers 使用 manual 禁止跟随重定向，下面只接受 200。
+        // Workers 使用 manual 禁止跟随重定向，下面只接受 200。 / Workers use manual mode to prevent redirects; only status 200 is accepted below.
         init.set_redirect(RequestRedirect::Manual);
         init.set_signal(Some(&AbortSignal::timeout_with_u32(10_000)));
         let request = Request::new_with_str_and_init(NODE, &init)?;
@@ -278,7 +278,7 @@ mod pages {
             }
             return empty(503, Some(2));
         };
-        // 同一 R2 键两次成功写入至少间隔一秒，回源时间计入间隔。
+        // 同一 R2 键两次成功写入至少间隔一秒，回源时间计入间隔。 / Separate successful writes to the same R2 key by at least one second, including origin-fetch time in that interval.
         let next_write = now().saturating_add(1000);
         let bytes = chain(&global, env).await;
         let result = bytes
@@ -286,14 +286,14 @@ mod pages {
             .ok()
             .and_then(|bytes| document(bytes, &genesis));
         let Some(result) = result.and_then(|value| value.strip_prefix('{')) else {
-            // 保留短时占位，避免故障期间反复回源。
+            // 保留短时占位，避免故障期间反复回源。 / Retain a short-lived placeholder to prevent repeated origin fetches during failures.
             return empty(503, None);
         };
         let delay = next_write.saturating_sub(now());
         if delay > 0 {
             call(&get(global.as_ref(), "scheduler")?, "wait", &[(delay as f64).into()]).await?;
         }
-        // 缓存时间让同一版正文每次刷新也有新 ETag，旧请求不能覆盖新缓存。
+        // 缓存时间让同一版正文每次刷新也有新 ETag，旧请求不能覆盖新缓存。 / Cache timestamps give each refresh a new ETag even for unchanged text; old requests cannot overwrite newer cache contents.
         let body = format!("{{\"cached_at\":{},{}", now(), result);
         if write(&bucket, body.as_bytes(), Some(&lease))
             .await?
@@ -310,7 +310,7 @@ mod pages {
     #[wasm_bindgen(js_name = fetchWorker)]
     pub async fn fetch_worker(request: Request, env: JsValue) -> Result<Response> {
         let url = request.url();
-        // 普通静态请求由 Pages 直接处理；仅为平台调度保留静态资产入口。
+        // 普通静态请求由 Pages 直接处理；仅为平台调度保留静态资产入口。 / Pages handles ordinary static requests directly; retain the static-asset entry point only for platform dispatch.
         if !url
             .split_once("://")
             .and_then(|(_, rest)| rest.split_once('/'))

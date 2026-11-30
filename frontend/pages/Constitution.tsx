@@ -1,4 +1,4 @@
-// 读取并校验宪法正文，按章、节、条呈现双语内容和目录导航。
+// 读取并校验宪法正文，按章、节、条呈现双语内容和目录导航。 / Read and validate constitution text, displaying bilingual chapters, sections, and articles with contents navigation.
 
 import { useEffect, useState } from 'react'
 
@@ -38,7 +38,7 @@ interface ConstitutionDocument {
   chapters: ConstitutionChapter[]
 }
 
-// 节点只提供正文来源；官网保留自己的原有布局，不加载返回文档的样式或脚本。
+// 节点只提供正文来源；官网保留自己的原有布局，不加载返回文档的样式或脚本。 / Nodes provide only the text source; the website retains its original layout without loading returned-document styles or scripts.
 type ConstitutionBlock =
   | { kind: 'chapter'; value: Omit<ConstitutionChapter, 'sections'> }
   | { kind: 'section'; chapter: number; value: Omit<ConstitutionSection, 'articles'> }
@@ -82,7 +82,7 @@ function decodeDocument(value: unknown): ConstitutionDocument {
   if (typeof document.html !== 'string' || !document.html.trim()
     || typeof document.blake2_256 !== 'string' || !/^0x[0-9a-f]{64}$/.test(document.blake2_256)
     || document.source !== 'legislation-raw') throw new Error('宪法响应内容异常')
-  // DOMParser 只解析，不挂载节点文档；所有文字随后由 React 转义渲染。
+  // DOMParser 只解析，不挂载节点文档；所有文字随后由 React 转义渲染。 / DOMParser parses without mounting the node document; React subsequently renders all text with escaping.
   const parsed = new DOMParser().parseFromString(document.html, 'text/html')
   const text = (root: ParentNode, selector: string) => {
     const element = root.querySelector(selector)?.cloneNode(true) as Element | undefined
@@ -112,7 +112,7 @@ function decodeDocument(value: unknown): ConstitutionDocument {
   }
   const cn = text(parsed,'.doc-version-cn')
   const en = text(parsed,'.doc-version-en') || null
-  // 接口只给出版本标签时直接显示标签，不推测或虚构版本号。
+  // 接口只给出版本标签时直接显示标签，不推测或虚构版本号。 / If the interface supplies only a version label, display it directly without inferring or inventing a version number.
   const version = /^v(\d+)$/.exec(cn)?.[1]
   return {chapters:assembleChapters(blocks),content_hash:document.blake2_256,
     version:version ? Number(version) : null,version_label:cn || en ? {cn:cn || en!,en} : null}
@@ -122,7 +122,7 @@ const chapterAnchor = (chapter: number) => `chapter-${chapter}`
 const sectionAnchor = (chapter: number, section: number) => `chapter-${chapter}-section-${section}`
 const articleAnchor = (article: number) => `article-${article}`
 
-/** 中英并列的标题：中文主行 + 英文副行（复用白皮书双语样式类）。 */
+/** 中英并列的标题：中文主行 + 英文副行（复用白皮书双语样式类）。 / Bilingual heading: Chinese primary line and English secondary line, reusing whitepaper bilingual style classes. */
 function BilingualHeading({ cn, en }: { cn: string; en: string | null }) {
   return (
     <>
@@ -132,7 +132,7 @@ function BilingualHeading({ cn, en }: { cn: string; en: string | null }) {
   )
 }
 
-/** 一段正文：中文 + 英文（英文缩进副行）。 */
+/** 一段正文：中文 + 英文（英文缩进副行）。 / One text paragraph: Chinese followed by an indented English secondary line. */
 function BilingualParagraph({ cn, en }: { cn: string; en: string | null }) {
   return (
     <p>

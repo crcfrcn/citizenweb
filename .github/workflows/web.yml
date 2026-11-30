@@ -1,4 +1,4 @@
-# 编译并验收官网及宪法Worker，交付正式Web资产并维护记录。
+# 编译并验收官网及宪法Worker，交付正式Web资产并维护记录。 / Compile and validate the website and constitution Worker, deliver Web release assets, and maintain records.
 
 name: 公民官网·Web
 run-name: 公民官网·Web·${{ github.run_number }}
@@ -42,7 +42,7 @@ jobs:
           if [[ -z "$previous" ]]; then
             version="$(jq -er '.version' package.json)"
           else
-            # 只对最后一个非 9 数字加一，再将末尾的 9 归零，保留长版本号的精度。
+            # 只对最后一个非 9 数字加一，再将末尾的 9 归零，保留长版本号的精度。 / Increment only the last non-9 digit and reset trailing 9s to zero, preserving precision in long version numbers.
             version="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous/artifacts?per_page=100" | jq -er '
               first(.artifacts[].name | capture("^公民官网·Web·v(?<base>[0-9]+\\.[0-9]+\\.)(?<patch>[0-9]+)$"))
               | .base + (.patch | sub("^0+"; "") | capture("^(?<head>[0-9]*?)(?<digit>[0-8]?)(?<tail>9*)$")
@@ -102,7 +102,7 @@ jobs:
           RUSTUP_AUTO_INSTALL: '0'
         run: |
           set -euo pipefail
-          # 优先复用锁定工具；只补齐缺失的工具链、目标和依赖。
+          # 优先复用锁定工具；只补齐缺失的工具链、目标和依赖。 / Prefer existing pinned tools; prepare only missing toolchains, targets, and dependencies.
           target=wasm32-unknown-unknown
           if ! rustup run "$RUST_VERSION" rustc --version; then
             rustup toolchain install "$RUST_VERSION" --profile minimal --target "$target"

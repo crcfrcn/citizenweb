@@ -1,4 +1,4 @@
-// 展示公民体系概览、关键数据和核心能力入口。
+// 展示公民体系概览、关键数据和核心能力入口。 / Display the Citizen ecosystem overview, key figures, and core capability entry points.
 
 import { Link } from 'react-router-dom'
 import GlowCard from '../components/GlowCard'
@@ -70,9 +70,9 @@ const features = [
 export default function Home() {
   return (
     <>
-      {/* Hero */}
+      {/* 首屏主视觉 / Hero */}
       <section className="relative overflow-hidden">
-        {/* Background effects */}
+        {/* 背景效果 / Background effects */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-0 h-[600px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-to-b from-gold-500/8 to-transparent blur-3xl" />
           <div className="absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-navy-500/10 blur-3xl" />
@@ -118,7 +118,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Stats */}
+          {/* 统计数据 / Stats */}
           <div className="mx-auto mt-20 grid max-w-4xl grid-cols-2 gap-6 md:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
@@ -130,10 +130,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Divider */}
+      {/* 分隔线 / Divider */}
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
 
-      {/* Features */}
+      {/* 功能特色 / Features */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <span className="mb-4 inline-block rounded-full border border-gold-500/30 bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-400">

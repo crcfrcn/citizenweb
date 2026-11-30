@@ -1,11 +1,11 @@
-// 渲染并净化公民链白皮书Markdown，生成双语标题、图片和章节目录。
+// 渲染并净化公民链白皮书Markdown，生成双语标题、图片和章节目录。 / Render and sanitize CitizenChain whitepaper Markdown, generating bilingual headings, images, and a section contents list.
 
 import { useMemo, useState } from 'react'
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 import whitepaperMarkdown from '@citizenchain/CitizenChainWhitepaper.md?raw'
 
-// 正文与两张配图只维护在公民链仓库，Vite 从同一真源打包；渲染与交互保持原样。
+// 正文与两张配图只维护在公民链仓库，Vite 从同一真源打包；渲染与交互保持原样。 / Maintain the text and two illustrations only in CitizenChain; Vite packages the same source, preserving rendering and interactions.
 const whitepaperAssetUrls = import.meta.glob('@citizenchain/icons/whitepaper-*.svg', {
   eager: true,
   query: '?url',

@@ -1,4 +1,4 @@
-// 在浏览器中挂载React应用并启用路由和全局样式。
+// 在浏览器中挂载React应用并启用路由和全局样式。 / Mount the React application in the browser and enable routing and global styles.
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

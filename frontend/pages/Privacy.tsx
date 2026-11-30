@@ -1,4 +1,4 @@
-// 展示官网隐私政策及数据使用说明。
+// 展示官网隐私政策及数据使用说明。 / Display the website privacy policy and data-use explanation.
 
 import SectionTitle from '../components/SectionTitle'
 
@@ -19,7 +19,7 @@ function PrivacySection({ title, children }: PrivacySectionProps) {
 export default function Privacy() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-20 md:py-24">
-      {/* App Store 与应用内共用同一份公开政策，避免形成两套隐私口径。 */}
+      {/* App Store 与应用内共用同一份公开政策，避免形成两套隐私口径。 / The App Store and in-app entry points share the same public policy, avoiding separate privacy statements. */}
       <SectionTitle
         subtitle="隐私与数据保护"
         title="公民与公民钱包隐私政策"

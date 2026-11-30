@@ -1,4 +1,4 @@
-// 回归宪法正文解析与Worker缓存、平台下载以及网站构建装配。
+// 回归宪法正文解析与Worker缓存、平台下载以及网站构建装配。 / Run regression checks for constitution-text parsing, Worker caching, platform downloads, and website build assembly.
 
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ import {root,whitepaperRoot,displayName,run} from '../scripts/build.mjs';
 import {constitutionFiles,constitutionTools,describeAction} from '../scripts/config.mjs';
 import {initialVersion,platforms,repository} from '../scripts/build.mjs';
 const platform=Object.keys(platforms)[0];
-// 官网宪法使用自己的历史界面；节点 HTML 只提供正文，不执行其脚本或样式。
+// 官网宪法使用自己的历史界面；节点 HTML 只提供正文，不执行其脚本或样式。 / The website constitution uses its own original UI; node HTML provides text only, without executing its scripts or styles.
 async function constitutionReader(){
  const source=readFileSync(join(root,'frontend/pages/Constitution.tsx'),'utf8');
  const plain=source.slice(source.indexOf('interface ConstitutionClause'),source.indexOf('const chapterAnchor'));
@@ -69,7 +69,7 @@ test('官网宪法恢复原目录及返回顶部，样式限定官网且正文�
 });
 test('公民链下载按所选平台取最新正式包',async()=>{
  const source=readFileSync(join(root,'frontend/components/DownloadButton.tsx'),'utf8');
- // 只装载组件中的下载逻辑，Node 回归无需启动 React 或下载安装包。
+ // 只装载组件中的下载逻辑，Node 回归无需启动 React 或下载安装包。 / Load only component download logic; Node regression tests require neither React startup nor package downloads.
  const resolver=source.slice(source.indexOf('export type CitizenChainPlatform'),source.indexOf('interface DownloadButtonProps'));
  const script=stripTypeScriptTypes(resolver+'\nexport {resolveCitizenChainDownload};');
  const {resolveCitizenChainDownload}=await import('data:text/javascript;base64,'+Buffer.from(script).toString('base64'));
@@ -206,7 +206,7 @@ if(process.env.PAGES_BUNDLE)test('宪法 Worker 在 Wrangler 装配的 Pages 包
  const wasm=[...parts.keys()].find(name=>name.endsWith('.wasm'));
  const contents=Buffer.from(await parts.get(wasm).arrayBuffer());
  assert.deepEqual(contents,readFileSync(join(dist,'_worker.js/index_bg.wasm')));
- // 运行上传包内原样的 JS 和 Wasm，R2 与静态资产在本轮现场隔离。
+ // 运行上传包内原样的 JS 和 Wasm，R2 与静态资产在本轮现场隔离。 / Execute unmodified JS and Wasm from the uploaded package, isolating R2 and static assets in this run's workspace.
  const {Miniflare}=await import('miniflare');
  const index=readFileSync(join(dist,'index.html'),'utf8');
  const digest='0x'+'1'.repeat(64),body={html:'<h1>宪法</h1>',blake2_256:digest,source:'legislation-raw'};
@@ -226,7 +226,7 @@ if(process.env.PAGES_BUNDLE)test('宪法 Worker 在 Wrangler 装配的 Pages 包
     CHAIN_SECRET:{type:'text',value:'fixture-token'},
    },
   },
-  // 从 HTTP 入口触发真实 R2 的冷缓存和命中，回源只由本轮夹具响应。
+  // 从 HTTP 入口触发真实 R2 的冷缓存和命中，回源只由本轮夹具响应。 / Trigger actual R2 cold-cache and cache-hit paths through HTTP; only current-run fixtures answer origin fetches.
   dev:{outboundService:{type:'fetcher',handler:async request=>{
    origin++;
    assert.equal(request.url,'https://chain.crcfrcn.com/');
@@ -265,7 +265,7 @@ test('真实子进程非零退出和取消均失败',async()=>{
  await assert.rejects(run(process.execPath,['-e','process.exit(7)']),/执行失败/u);
  const controller=new AbortController(),pending=run(process.execPath,['-e','setInterval(()=>{},1000)'],{signal:controller.signal});setTimeout(()=>controller.abort(),50);await assert.rejects(pending);
 });
-// 钱包装配和官网内容回归均使用所属产品临时现场，不访问真实凭据或GitHub。
+// 钱包装配和官网内容回归均使用所属产品临时现场，不访问真实凭据或GitHub。 / Wallet assembly and website-content regression checks use the owning product's temporary workspace without actual credentials or GitHub access.
 if(platform!=='web'){
  const {materializeInputs}=await import('../scripts/build.mjs'),{generatePlatformIcons}=await import('../icons/generate.mjs');
  test('普通平台工程、原锁及官方图标完整交付',t=>{
@@ -313,8 +313,8 @@ if(platform!=='web'){
    ['7.3.注册局','7.3. registry'],['7.4.立法院','7.4. legislation'],
    ['7.5.司法院','7.5. judicial'],['7.6.私权机构','7.6. private'],
   ]);
-  // 具体模块按当前Cargo包名核对；分组按目录名核对，协议总标题保持Runtime。
-  // 覆盖第5章全部标题，不能只锁定发行模块而漏掉旧实体/投票别名。
+  // 具体模块按当前Cargo包名核对；分组按目录名核对，协议总标题保持Runtime。 / Check individual modules by current Cargo package names and groups by directory names, retaining Runtime as the overall protocol title.
+  // 覆盖第5章全部标题，不能只锁定发行模块而漏掉旧实体/投票别名。 / Cover every chapter-5 heading, rather than fixing only issuance modules while missing old entity/voting aliases.
   const chapter5Names={
    '5':'Runtime','5.1':'genesis','5.2':'primitives','5.3':'votingengine',
    '5.3.1':'engingcore','5.3.2':'internalvote','5.3.3':'jointvote','5.3.4':'legislationvote','5.3.5':'electionvote',
@@ -330,7 +330,7 @@ if(platform!=='web'){
    Object.entries(chapter5Names).map(([number,name])=>`${number}. ${name}`));
   const toc=markdown.split('  <summary>5. 公民协议</summary>')[1].split('  </details>')[0];
   const links=[...toc.matchAll(/\]\(#([^)]+)\)/gu)].map(match=>match[1]);
-  // 原始正文目录采用无标点锚点；官网另行生成自己的目录和带连字符的标题ID。
+  // 原始正文目录采用无标点锚点；官网另行生成自己的目录和带连字符的标题ID。 / The original text contents list uses punctuation-free anchors; the website independently generates its contents list and hyphenated heading IDs.
   assert.deepEqual(links,headings.filter(row=>/^5\.\d/u.test(row.title)).map(row=>row.title.replaceAll('.','')));
   assert.doesNotMatch(markdown,/Citizen Protocol|Node Software|Off-Chain Clearing Banks|节点设置页|runtime\/primitives\/cid\/|runtime_upgrade\.rs|non-unanimous|非全票或超期/u);
   for(const title of ['4.2. Runtime','5. Runtime','4.3. Node','6. Node','6.5. OffChain Clearing Banks'])assert.ok(headings.some(row=>row.subtitle===title),title);
@@ -351,7 +351,7 @@ if(platform!=='web'){
   assert.ok(onchina.includes('four modules: registry, legislation, judicial, and private'));
   assert.ok(markdown.includes('four modules: registry, legislation, judicial, and private'));
   for(const name of ['internalvote','jointvote','legislationvote','electionvote'])assert.ok(markdown.includes(`| ${name} |`));
-  // 国家司法院与联邦/市注册局是机构名称，不得被全局替换成软件模块ID。
+  // 国家司法院与联邦/市注册局是机构名称，不得被全局替换成软件模块ID。 / National Judicial Yuan and federal/municipal registries are institution names and must not be globally replaced with software-module IDs.
   for(const name of ['National Judicial Yuan','Federal Registry Bureau','City Registries'])assert.ok(markdown.includes(name),name);
  });
  test('全文机构、基金、币种和CID采用统一名称，不回流旧译名',()=>{
@@ -392,7 +392,7 @@ if(platform!=='web'){
  });
  test('白皮书四个国家储委会账户与公开协议账户夹具一致',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
-  // 固定公开账户夹具对应 primitives/src/china/china_cb.rs；不读取或生成私钥。
+  // 固定公开账户夹具对应 primitives/src/china/china_cb.rs；不读取或生成私钥。 / Fixed public-account fixtures correspond to primitives/src/china/china_cb.rs; neither read nor generate private keys.
   const accounts=[
    ['国家储委会主账户','7c0c099ee4df10c5bd3f618ddf132b6d15390fa27d2c1369f70aeb6b5f3907e5'],
    ['国家储委会费用账户','fabe3c11d600221ab4156ebaae3c00c8efae939442f4cd1a764cfdf62461a387'],
@@ -420,7 +420,7 @@ if(platform!=='web'){
    assert.ok(markdown.includes(`class="whitepaper-heading-en">${number}. ${name}</span>`),`${number}: ${name}`);
   }
   assert.doesNotMatch(markdown,/provincialbank-interest|fullnode-issuance|citizen-issuance|resolution-issuance|resolution-destroy/u);
-  // 两和基金由创世配置写入，没有独立发行模块，保留基金名称，不虚构模块标识。
+  // 两和基金由创世配置写入，没有独立发行模块，保留基金名称，不虚构模块标识。 / The Reconciliation Fund is populated by genesis configuration and has no separate issuance module; retain the fund name without inventing a module identifier.
   assert.ok(markdown.includes('class="whitepaper-heading-en">3.5. Reconciliation Fund Issuance</span>'));
  });
  test('实际架构图以双语SVG完整内嵌交付',()=>{
@@ -438,9 +438,9 @@ if(platform!=='web'){
  test('HTTPS缺件明确失败，配置不含生成插件',()=>{assert.throws(()=>httpsOptions({}),/HTTPS/u);const source=readFileSync(join(root,'config/vite.config.ts'),'utf8');assert.doesNotMatch(source,/generateBundle|writeFile|whitepaperContent|readFileSync/u);});
 }
 
-// 删除中断不能丢失原正式版本的归属；重试继续同一批终态，不重跑业务。
+// 删除中断不能丢失原正式版本的归属；重试继续同一批终态，不重跑业务。 / Interrupted deletion must retain ownership of the original release; retries continue the same terminal-state batch without rerunning business operations.
 
-// 代码职责边界：编译不调用发布入口，发布执行文件不生成归档或测试夹具。
+// 代码职责边界：编译不调用发布入口，发布执行文件不生成归档或测试夹具。 / Code-responsibility boundaries: compilation never calls publication, and publication executables generate neither archives nor test fixtures.
 test('构建与发布执行职责分离',()=>{
  const build=readFileSync(join(root,'scripts/build.mjs'),'utf8'),publish=readFileSync(join(root,'scripts/publish.mjs'),'utf8');
  assert.doesNotMatch(build,/publish\.mjs/u);
@@ -448,7 +448,7 @@ test('构建与发布执行职责分离',()=>{
  assert.doesNotMatch(publish,/from\s*['"]\.\/build\.mjs['"]/u);
 });
 
-// 用Node内置Mock仅模拟本用例的ps查询拒绝，不修改进程权限。
+// 用Node内置Mock仅模拟本用例的ps查询拒绝，不修改进程权限。 / Use Node built-in Mock only to simulate this test's rejected ps query, without changing process permissions.
 test('EPERM保留工具原失败与现场，工具退出零也不能冒充收尾成功',async t=>{
  const childProcess=(await import('node:child_process')).default,spawnSync=childProcess.spawnSync;
  t.mock.method(childProcess,'spawnSync',(command,...args)=>command==='/bin/ps'?{error:Object.assign(Error('synthetic ps permission'),{code:'EPERM'}),status:null,stdout:''}:spawnSync(command,...args));
@@ -459,7 +459,7 @@ test('EPERM保留工具原失败与现场，工具退出零也不能冒充收尾
  });
 });
 
-// 无效快照不得成功；真实后代仍在时必须等它完成，才允许消费结果。
+// 无效快照不得成功；真实后代仍在时必须等它完成，才允许消费结果。 / Invalid snapshots must not succeed; while actual descendants remain, await their completion before consuming results.
 test('ps空表和缺少调用进程的结果均保留现场',async t=>{
  const childProcess=(await import('node:child_process')).default;
  for(const stdout of ['', 'invalid', '1 1\n']){
@@ -474,7 +474,7 @@ test('真实同组后代完成后才返回工具成功',async t=>{
  await run(process.execPath,['-e',source]);assert.equal(readFileSync(marker,'utf8'),'done');
 });
 
-// 客户端只派发，工作流自己执行GitHub删除，不向控制台索取清理权限。
+// 客户端只派发，工作流自己执行GitHub删除，不向控制台索取清理权限。 / The client only dispatches; workflows perform GitHub deletion themselves without requesting console cleanup permissions.
 
 test('各平台Workflow独立生成版本和清理，配置只声明数据',()=>{
  for(const target of Object.keys(platforms)){
@@ -507,7 +507,7 @@ gh() {
  await assert.rejects(version('42',['other']));
 });
 
-// 执行工作流原脚本，以命令桩区分缓存命中、缺件和下载失败。
+// 执行工作流原脚本，以命令桩区分缓存命中、缺件和下载失败。 / Execute the original workflow script with command stubs distinguishing cache hits, missing components, and download failure.
 test('宪法自动化复用锁定工具并补齐冷缓存',async t=>{
  const workflow=readFileSync(join(root,'.github/workflows/web.yml'),'utf8');
  const script=workflow.split('      - name: 准备锁定的宪法工具\n')[1].split('        run: |\n')[1]
@@ -542,7 +542,7 @@ test('宪法自动化复用锁定工具并补齐冷缓存',async t=>{
  }
 });
 
-// 执行工作流原脚本与真实归档入口；gh只模拟本轮远端回执，所有文件归产品target现场。
+// 执行工作流原脚本与真实归档入口；gh只模拟本轮远端回执，所有文件归产品target现场。 / Execute the original workflow script and actual archive entry point; gh mocks only current-run remote receipts, and all files belong to the product target workspace.
 test('ASCII正式附件与中文标签逐件回读，附件损坏和SHA错配均失败并撤回本轮候选',async t=>{
  const workflow=readFileSync(join(root,'.github/workflows/web.yml'),'utf8');
  const block=workflow.split('      - name: 创建正式Tag和Release并逐件回读\n')[1].split('      - name: 保存官方缓存\n')[0];
@@ -557,7 +557,7 @@ test('ASCII正式附件与中文标签逐件回读，附件损坏和SHA错配均
    const file=join(work,'dist',member);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,'synthetic');
   }
   const env={PRODUCT_WORK:work,PRODUCT_VERSION:'1.0.12',GITHUB_REPOSITORY:repository,GITHUB_SHA:'a'.repeat(40),GITHUB_RUN_ID:'42',GITHUB_RUN_ATTEMPT:'1',MOCK_MODE:mode};
-  // 子进程走真实CLI；Node测试上下文不应阻止该合成归档入口执行。
+  // 子进程走真实CLI；Node测试上下文不应阻止该合成归档入口执行。 / Child processes use the actual CLI; Node test context must not prevent this synthetic archive entry point from executing.
   await run(process.execPath,[join(root,'scripts/build.mjs'),'package','web'],{env:{...env,NODE_TEST_CONTEXT:''},capture:true});
   assert.deepEqual(readdirSync(join(work,'artifact')).sort(),['citizenweb-web-v1.0.12.json','citizenweb-web-v1.0.12.sha256','citizenweb-web-v1.0.12.tgz']);
   const state=join(work,'state.json');writeFileSync(state,JSON.stringify({tag:false,deleted:false}));

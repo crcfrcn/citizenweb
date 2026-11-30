@@ -1,4 +1,4 @@
-// 配置网站TypeScript、React Hooks与热更新代码的静态检查规则。
+// 配置网站TypeScript、React Hooks与热更新代码的静态检查规则。 / Configure static checks for website TypeScript, React Hooks, and hot-reload code.
 
 import js from '@eslint/js'
 import globals from 'globals'

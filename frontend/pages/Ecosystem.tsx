@@ -1,4 +1,4 @@
-// 展示公民产品体系及各产品的平台下载入口。
+// 展示公民产品体系及各产品的平台下载入口。 / Display the Citizen product ecosystem and platform-specific download entry points.
 
 import SectionTitle from '../components/SectionTitle'
 import GlowCard from '../components/GlowCard'
@@ -76,7 +76,7 @@ const systems: ProductSystem[] = [
     tech: 'Rust / polkadot-sdk / Tauri / Axum / PostgreSQL',
     color: 'blue',
     fullWidth: true,
-    // 公民链节点逐平台读取 GitHub 公开正式 Release；安装包直接由 GitHub 交付。
+    // 公民链节点逐平台读取 GitHub 公开正式 Release；安装包直接由 GitHub 交付。 / Read public production GitHub Releases per platform for CitizenChain nodes; GitHub delivers packages directly.
     downloads: [
       { label: 'macOS', kind: 'github-release', platform: 'macos' },
       { label: 'Windows', kind: 'github-release', platform: 'windows' },
@@ -107,7 +107,7 @@ const workflow = [
 export default function Ecosystem() {
   return (
     <>
-      {/* Hero */}
+      {/* 首屏主视觉 / Hero */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-b from-gold-500/6 to-transparent blur-3xl" />
@@ -123,7 +123,7 @@ export default function Ecosystem() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
 
-      {/* Systems */}
+      {/* 系统组成 / Systems */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle subtitle="核心产品" title="三大核心系统" />
         <div className="grid gap-8 md:grid-cols-2">
@@ -162,7 +162,7 @@ export default function Ecosystem() {
 
       <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Cross-product workflow */}
+      {/* 跨产品工作流 / Cross-product workflow */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionTitle
           subtitle="协作流程"
@@ -182,7 +182,7 @@ export default function Ecosystem() {
         </div>
       </section>
 
-      {/* Security */}
+      {/* 安全 / Security */}
       <section className="border-t border-white/10 bg-gradient-to-b from-navy-900/40 to-navy-950 py-24">
         <div className="mx-auto max-w-5xl px-6">
           <SectionTitle subtitle="安全保障" title="端到端密码学安全" />

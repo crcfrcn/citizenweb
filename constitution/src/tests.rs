@@ -1,4 +1,4 @@
-//! 验证宪法缓存到期和正文响应的链来源、结构及大小边界。
+//! 验证宪法缓存到期和正文响应的链来源、结构及大小边界。 / Verify constitution-cache expiry and the chain provenance, structure, and size limits of text responses.
 
 use super::*;
 use serde_json::json;

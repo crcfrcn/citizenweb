@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// 核验官网正式发布包，准备冷签授权并上传到Cloudflare Pages。
-// 回读部署结果及公开访问状态。
+// 核验官网正式发布包，准备冷签授权并上传到Cloudflare Pages。 / Verify the website release package, prepare cold-signing authorization, and upload to Cloudflare Pages.
+// 回读部署结果及公开访问状态。 / Read back deployment results and public-access state.
 
 import {createHash} from 'node:crypto';
 import {spawn,execFileSync} from 'node:child_process';
@@ -12,9 +12,9 @@ import {constitutionFiles,constitutionTools} from './config.mjs';
 
 const repository='crcfrcn/citizenweb',workflow='.github/workflows/web.yml';
 const productRoot=fileURLToPath(new URL('../',import.meta.url));
-// 正式附件是产品公开交付格式；发布独立读取，不导入编译入口或配置执行函数。
+// 正式附件是产品公开交付格式；发布独立读取，不导入编译入口或配置执行函数。 / Release attachments are the public delivery format; publication reads them independently without importing build or configuration-execution functions.
 const artifactPrefix='公民官网·Web·v',artifactFilePrefix='citizenweb-web-v',artifactSuffixes=['tgz','json','sha256'];
-// 只按声明读取同一正式版本的附件名称，不创建产物。
+// 只按声明读取同一正式版本的附件名称，不创建产物。 / Read attachment names only from the declared matching release without creating artifacts.
 function publicationName(version){if(typeof version!=='string'||version.length>64||!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/u.test(version))fail('正式版本无效');return artifactPrefix+version;}
 export function releaseNames(version){publicationName(version);return artifactSuffixes.map(suffix=>artifactFilePrefix+version+'.'+suffix);}
 const sha=value=>typeof value==='string'&&/^[a-f0-9]{64}$/u.test(value);
@@ -34,13 +34,13 @@ async function pages(path,field,request){
  fail('公开分页未结束');
 }
 
-// tar负责格式解析；产品只约束允许的普通成员、大小和目标目录。
+// tar负责格式解析；产品只约束允许的普通成员、大小和目标目录。 / tar parses the format; the product constrains only allowed ordinary members, sizes, and destination directories.
 function archiveFiles(bytes){
  const base=fileURLToPath(new URL('../target/publish/',import.meta.url));mkdirSync(base,{recursive:true});
  const work=mkdtempSync(join(base,'inspect-')),archive=join(work,'package.tgz'),output=join(work,'files');
  try{
   writeFileSync(archive,bytes,{mode:0o600});mkdirSync(output);
-  // 官方tar读取或解包失败沿用原有错误类别，成员与路径检查继续单独拒绝。
+  // 官方tar读取或解包失败沿用原有错误类别，成员与路径检查继续单独拒绝。 / Official tar read/extraction failures retain existing error categories; member and path checks still reject separately.
   const invoke=args=>{
    try{return execFileSync('/usr/bin/tar',args,{encoding:'utf8',maxBuffer:8*1024**2,stdio:['ignore','pipe','pipe']});}
    catch(error){throw Error('正式归档解压失败：'+error.message,{cause:error});}
@@ -131,7 +131,7 @@ async function selectedPublication(request,includeContents=false){
 }
 export async function preparePublication({request=publicRequest}={}){return selectedPublication(request);}
 
-// 冷签准备只读取成功候选与当前生产部署；凭据仅由原生私有输入管道交付。
+// 冷签准备只读取成功候选与当前生产部署；凭据仅由原生私有输入管道交付。 / Cold-signing preparation reads only successful candidates and the current production deployment; credentials arrive solely through the private native input channel.
 export async function preparePublish({credentials,request=fetch,publicationRequest=publicRequest,signal}={}){
  const proof=await preparePublication({request:publicationRequest}),{account,token}=deploymentCredentials(credentials);
  const previous=(await cloudflareJSON(account,token,'pages/projects/citizenweb/deployments?env=production&per_page=1',{request,signal}))?.[0];
@@ -140,9 +140,9 @@ export async function preparePublish({credentials,request=fetch,publicationReque
  return {proof,previousID:previous.id};
 }
 
-// 正式发布重新读取并验真同一个 Release；只在本轮独占目录物化经过清单约束的成员。
+// 正式发布重新读取并验真同一个 Release；只在本轮独占目录物化经过清单约束的成员。 / Publication rereads and verifies the same Release and materializes only manifest-constrained members in this run's exclusive directory.
 
-// 产品拥有工具执行、云请求及失败回执；凭据只驻留本轮内存，不写入命令行或日志。
+// 产品拥有工具执行、云请求及失败回执；凭据只驻留本轮内存，不写入命令行或日志。 / The product owns tool execution, cloud requests, and failure receipts; credentials reside only in current-run memory, never command lines or logs.
 async function runTool(command,args,cwd,environment,signal,{input,protectedValues=[],timeout=300000,maximumBytes}={}){
  signal?.throwIfAborted();
  return new Promise((resolve,reject)=>{
@@ -176,7 +176,7 @@ async function publicationFile(work,name,maximum=128*1024**2){
  if(!info.isFile()||info.isSymbolicLink()||await realpath(path)!==path||info.size<1||info.size>maximum)fail('发布现场成员无效：'+name);
  return readFile(path);
 }
-// 发布直接使用官网现有依赖，按正式包的锁核对安装记录。
+// 发布直接使用官网现有依赖，按正式包的锁核对安装记录。 / Publication uses existing website dependencies and checks installation records against the release-package lockfile.
 async function installedWrangler(lock,toolsRoot){
  const name='node_modules/wrangler';
  let installed;
@@ -207,13 +207,13 @@ async function cloudflareJSON(account,token,path,{request=fetch,signal}={}){
  if(value?.success!==true)fail('Cloudflare回读未确认成功');return value.result;
 }
 
-// 发布阶段的资源策略与验收归本产品，供应端不补来源或选择离线策略。
+// 发布阶段的资源策略与验收归本产品，供应端不补来源或选择离线策略。 / The product owns publication-stage resource policy and validation; the provider neither fills in sources nor selects offline policy.
 export async function publishTools(){
  const version='25.2.1';if(process.version!=='v'+version)fail('发布入口必须使用本产品锁定Node '+version);
  return {node:{version,path:process.execPath}};
 }
 
-// 上传与验收归本产品；调度方的deploy回调只承担凭据通道，调用的仍是此入口。
+// 上传与验收归本产品；调度方的deploy回调只承担凭据通道，调用的仍是此入口。 / The product owns uploads and validation; the dispatcher deploy callback only carries credentials and still invokes this entry point.
 export async function deployPages(payload,credentials,{signal,invoke=runTool,request=fetch,now=Date.now,toolsRoot=productRoot}={}){
  signal?.throwIfAborted();
  if(!exact(payload,['schema','product_id','platform','run_id','release_tag','source_sha','version','archive_sha256','previous_deployment_id','work','node_path'])
@@ -293,7 +293,7 @@ export async function publishPages({proof,runID,nodePath=process.execPath,previo
 async function publicRequest(path,{raw=false}={}){
  const url=path.startsWith('https:')?new URL(path):new URL(`https://api.github.com/repos/${repository}/${path}`);
  if(url.origin!=='https://api.github.com'||!url.pathname.startsWith(`/repos/${repository}/`)||url.username||url.password||url.hash)fail('GitHub公开来源无效');
- // 复用gh现有认证，避免匿名60次/小时限额；令牌不读取、不进入命令参数或输出。
+ // 复用gh现有认证，避免匿名60次/小时限额；令牌不读取、不进入命令参数或输出。 / Reuse existing gh authentication to avoid anonymous limits of 60 requests/hour; never read the token or include it in command arguments or output.
  const environment={...process.env,PATH:[process.env.PATH,'/opt/homebrew/bin'].filter(Boolean).join(':'),GH_HOST:'github.com',GH_PROMPT_DISABLED:'1',GH_NO_UPDATE_NOTIFIER:'1'};
  const bytes=await runTool('gh',['api','--method','GET',url.href,'--header','Accept: '+(raw?'application/octet-stream':'application/vnd.github+json')],
   fileURLToPath(new URL('../',import.meta.url)),environment,undefined,{maximumBytes:raw?256*1024**2:8*1024**2});
@@ -302,7 +302,7 @@ async function publicRequest(path,{raw=false}={}){
 }
 
 
-// 冷签业务字节归本产品；控制台只保存准确字节并验签，不解析这些字段。
+// 冷签业务字节归本产品；控制台只保存准确字节并验签，不解析这些字段。 / The product owns cold-signing business bytes; the console stores exact bytes and verifies signatures without parsing these fields.
 function approvalText(value){const data=Buffer.from(value,'utf8');let n=BigInt(data.length);if(n<64n)return Buffer.concat([Buffer.from([Number(n<<2n)]),data]);if(n<16384n){const size=Buffer.alloc(2);size.writeUInt16LE(Number((n<<2n)|1n));return Buffer.concat([size,data]);}fail('批准文本过长');}
 function approvalHex(value,width){if(typeof value!=='string'||!new RegExp('^[a-f0-9]{'+width*2+'}$','u').test(value)||/^0+$/u.test(value))fail('批准摘要无效');return Buffer.from(value,'hex');}
 export function approvalPayload(candidate,context){

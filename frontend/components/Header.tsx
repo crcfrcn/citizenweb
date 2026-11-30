@@ -1,4 +1,4 @@
-// 展示桌面与移动端导航，并标识当前页面。
+// 展示桌面与移动端导航，并标识当前页面。 / Display desktop and mobile navigation and indicate the current page.
 
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'

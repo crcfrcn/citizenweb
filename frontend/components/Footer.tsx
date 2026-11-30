@@ -1,4 +1,4 @@
-// 展示官网页脚导航和版权信息。
+// 展示官网页脚导航和版权信息。 / Display website footer navigation and copyright information.
 
 import { Link } from 'react-router-dom'
 import flagEmblem from '../assets/flag-emblem.png'
