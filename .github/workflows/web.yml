@@ -72,8 +72,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /CitizenChainWhitepaper.md
-            /icons/whitepaper-node-diagram.svg
-            /icons/whitepaper-reserve-architecture.svg
+            /assets/icons/whitepaper-node-diagram.svg
+            /assets/icons/whitepaper-reserve-architecture.svg
           persist-credentials: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:

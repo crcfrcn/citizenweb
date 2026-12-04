@@ -287,12 +287,12 @@ if(platform!=='web'){
   assert.equal(existsSync(join(root,'frontend/whitepaper.md')),false);
   const component=readFileSync(join(root,'frontend/pages/Whitepaper.tsx'),'utf8');
   assert.match(component,/@citizenchain\/CitizenChainWhitepaper\.md\?raw/u);
-  assert.match(component,/@citizenchain\/icons\/whitepaper-\*\.svg/u);
+  assert.match(component,/@citizenchain\/assets\/icons\/whitepaper-\*\.svg/u);
   const workflow=readFileSync(join(root,'.github/workflows/web.yml'),'utf8');
   assert.match(workflow,/repository: crcfrcn\/citizenchain/u);
   assert.match(workflow,/CITIZENCHAIN_WHITEPAPER_ROOT:/u);
   for(const name of ['whitepaper-node-diagram.svg','whitepaper-reserve-architecture.svg']){
-   assert.ok(workflow.includes('/icons/'+name));
+   assert.ok(workflow.includes('/assets/icons/'+name));
    assert.equal(existsSync(join(root,'frontend/assets',name)),false);
   }
  });
@@ -425,9 +425,9 @@ if(platform!=='web'){
  });
  test('实际架构图以双语SVG完整内嵌交付',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8'),names=[];
-  const delivered=JSON.parse(whitepaperContent(markdown,name=>{names.push(name);return readFileSync(join(whitepaperRoot,'icons',name));})).markdown;
+  const delivered=JSON.parse(whitepaperContent(markdown,name=>{names.push(name);return readFileSync(join(whitepaperRoot,'assets','icons',name));})).markdown;
   assert.deepEqual(names,['whitepaper-node-diagram.svg','whitepaper-reserve-architecture.svg']);
-  assert.doesNotMatch(delivered,/\.\/icons\//u);
+  assert.doesNotMatch(delivered,/\.\/assets\/icons\//u);
   for(const match of delivered.matchAll(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/gu)){
    const svg=Buffer.from(match[1],'base64').toString('utf8');
    assert.match(svg,/<svg[^>]+viewBox=/u);assert.match(svg,/<title[^>]*>.+<\/title>/u);

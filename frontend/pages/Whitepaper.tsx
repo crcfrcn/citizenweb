@@ -6,7 +6,7 @@ import { marked } from 'marked'
 import whitepaperMarkdown from '@citizenchain/CitizenChainWhitepaper.md?raw'
 
 // 正文与两张配图只维护在公民链仓库，Vite 从同一真源打包；渲染与交互保持原样。 / Maintain the text and two illustrations only in CitizenChain; Vite packages the same source, preserving rendering and interactions.
-const whitepaperAssetUrls = import.meta.glob('@citizenchain/icons/whitepaper-*.svg', {
+const whitepaperAssetUrls = import.meta.glob('@citizenchain/assets/icons/whitepaper-*.svg', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -219,7 +219,7 @@ function renderCodeTables(markdown: string) {
 
 function resolveAssetUrls(markdown: string) {
   return markdown.replace(
-    /(["'(])(?:\.\/)?icons\/([A-Za-z0-9._-]+)/g,
+    /(["'(])(?:\.\/)?assets\/icons\/([A-Za-z0-9._-]+)/g,
     (whole, lead: string, file: string) => {
       const url = assetUrlByName.get(file)
       return url ? `${lead}${url}` : whole
