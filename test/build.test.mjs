@@ -313,7 +313,7 @@ if(platform!=='web'){
    ['7.3.注册局','7.3. registry'],['7.4.立法院','7.4. legislation'],
    ['7.5.司法院','7.5. judicial'],['7.6.私权机构','7.6. private'],
   ]);
-  // 具体模块按当前Cargo包名核对；分组按目录名核对，协议总标题保持Runtime。 / Check individual modules by current Cargo package names and groups by directory names, retaining Runtime as the overall protocol title.
+  // 模块按Cargo包名、分组按目录名核对；发行边界单列政策说明。 / Match modules to Cargo names and groups to directories; list the currency issuance policy separately.
   // 覆盖第5章全部标题，不能只锁定发行模块而漏掉旧实体/投票别名。 / Cover every chapter-5 heading, rather than fixing only issuance modules while missing old entity/voting aliases.
   const chapter5Names={
    '5':'Runtime','5.1':'genesis','5.2':'primitives','5.3':'votingengine',
@@ -322,8 +322,9 @@ if(platform!=='web'){
    '5.5':'public','5.5.1':'legislation','5.5.2':'election',
    '5.6':'entity','5.6.1':'entitybase','5.6.2':'privateentity','5.6.3':'publicentity',
    '5.7':'issuance','5.7.1':'prbbankissue','5.7.2':'fullnodeissue','5.7.3':'citizenissue',
-   '5.7.4':'resolutionissue','5.7.5':'onchainissue',
+   '5.7.4':'resolutionissue','5.7.5':'Scope of National Currency Issuance',
    '5.8':'transaction','5.8.1':'onchain','5.8.2':'offchain','5.8.3':'multisig','5.8.4':'mldsa',
+   '5.8.5':'crosschain','5.8.6':'On-chain Exchange',
    '5.9':'misc','5.9.1':'identity','5.9.2':'difficulty','5.9.3':'address','5.9.4':'square','5.9.5':'personal',
   };
   assert.deepEqual(headings.filter(row=>/^5\./u.test(row.title)).map(row=>row.subtitle),
@@ -382,7 +383,12 @@ if(platform!=='web'){
   const personal=markdown.split('### 5.9.5.个人多签')[1].split('# 6.节点程序')[0];
   assert.match(personal,/不以取得公民 CID 为创建或参与条件/u);
   assert.match(personal,/neither creation nor participation requires a citizen CID/u);
-  assert.match(markdown,/onchainissue[\s\S]+当前对外业务调用尚未开放/u);
+  const issuance=markdown.split('### 5.7.5.国家货币发行边界')[1].split('## 5.8.')[0];
+  assert.match(issuance,/链级原生发行业务只发行本国原生货币/u);
+  assert.match(issuance,/不再提供用户自定义代币的原生发行/u);
+  assert.match(issuance,/跨链外来国家货币映射、资金池LP份额及同钱包兑换保留/u);
+  assert.match(issuance,/合约发币限制另行设计，现有合约执行能力保持/u);
+  assert.doesNotMatch(markdown,/onchainissue/iu);
  });
  test('机构按真实岗位称呼，个人多签统一使用成员',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
