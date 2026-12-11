@@ -60,8 +60,11 @@ test('官网宪法恢复原目录及返回顶部，样式限定官网且正文�
  assert.match(source,/window\.scrollTo\(\{ top: 0, behavior: 'smooth' \}\)/u);
  assert.match(source,/不可修改条款 · Immutable/u);assert.match(source,/versionLabel\?\.cn/u);
  assert.doesNotMatch(source,/<iframe|srcDoc=|dangerouslySetInnerHTML/u);
- const css=readFileSync(join(root,'frontend/index.css'),'utf8').split('/* 官网宪法恢复历史阅读界面；节点模板与白皮书样式保持独立。 */')[1];
- assert.ok(css);const selectors=[...css.matchAll(/(?:^|\n)(\.[^{]+)\{/gu)].map(match=>match[1].trim());
+ const stylesheet=readFileSync(join(root,'frontend/index.css'),'utf8').replace(/\/\*[\s\S]*?\*\//gu,'');
+ const versionRule=stylesheet.search(/\.constitution-version\s*\{/u);
+ assert.ok(versionRule>=0);
+ const css=stylesheet.slice(stylesheet.lastIndexOf('}',versionRule)+1);
+ const selectors=[...css.matchAll(/(?:^|\})\s*([^{}]+)\{/gu)].map(match=>match[1].trim());
  assert.ok(selectors.length>=8);
  for(const selector of selectors)for(const item of selector.split(','))assert.ok(item.trim().startsWith('.constitution-page '),item);
  assert.match(css,/font-size: clamp\(22px, 3vw, 32px\)/u);
@@ -279,7 +282,7 @@ if(platform!=='web'){
 }else{
  const {whitepaperContent,httpsOptions}=await import('../scripts/build.mjs');
  test('白皮书正文和内嵌图片交付保持',()=>{
-  const names=[],result=JSON.parse(whitepaperContent('# 原文\n![图](./icons/one.png)',name=>{names.push(name);return Buffer.from('synthetic');}));assert.deepEqual(names,['one.png']);assert.equal(result.markdown,'# 原文\n![图](data:image/png;base64,c3ludGhldGlj)');
+  const names=[],result=JSON.parse(whitepaperContent('# 原文\n![图](./assets/icons/one.png)',name=>{names.push(name);return Buffer.from('synthetic');}));assert.deepEqual(names,['one.png']);assert.equal(result.markdown,'# 原文\n![图](data:image/png;base64,c3ludGhldGlj)');
   assert.equal(JSON.parse(whitepaperContent('纯正文',()=>{throw Error('不应读取图片');})).markdown,'纯正文');
  });
  test('官网只消费公民链根白皮书，CI与本机使用同一正文和配图',()=>{

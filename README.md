@@ -83,7 +83,7 @@ node node_modules/vite/bin/vite.js build --config config/vite.config.ts
 
 产物目录为 `target/build/dist/`。这仅是前端静态构建，完整正式交付还包含宪法 Worker、路由和发布清单。
 
-**当前检出的构建入口限制：** `package.json`、产品声明和工作流仍引用 `scripts/build.mjs`，但该文件在当前仓库缺失，因此 `npm run dev`、`npm test` 及完整自动装配不能按其声明直接执行。上面列出的是实际存在的 Vite 入口；完整构建脚本需在后续实现任务中补齐。本次文档完善不修改其实现。
+完整测试和构建使用 [`scripts/build.mjs`](scripts/build.mjs)。`npm test` 执行产品验证，`node scripts/build.mjs build web` 构建前端并装配宪法 Worker。
 
 <a id="deploy"></a>
 
