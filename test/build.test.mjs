@@ -402,7 +402,7 @@ if(platform!=='web'){
   // 固定公开账户夹具对应 primitives/src/china/china_cb.rs；不读取或生成私钥。 / Fixed public-account fixtures correspond to primitives/src/china/china_cb.rs; neither read nor generate private keys.
   const accounts=[
    ['国家储委会主账户','7c0c099ee4df10c5bd3f618ddf132b6d15390fa27d2c1369f70aeb6b5f3907e5'],
-   ['国家储委会费用账户','fabe3c11d600221ab4156ebaae3c00c8efae939442f4cd1a764cfdf62461a387'],
+   ['国家储委会公民付账户','fabe3c11d600221ab4156ebaae3c00c8efae939442f4cd1a764cfdf62461a387'],
    ['安全基金账户','4ac779852c175087c445c35efecfef3ce6e0232702152ea2283f0b5ec3952e53'],
    ['两和基金账户','da5544a52e806f6e5daeba3e2f0be134b218a9c348f2804b7e933deb9ed84e86'],
   ];
