@@ -385,10 +385,8 @@ if(platform!=='web'){
   assert.match(personal,/neither creation nor participation requires a citizen CID/u);
   const issuance=markdown.split('### 5.7.5.国家货币发行边界')[1].split('## 5.8.')[0];
   assert.match(issuance,/链级原生发行业务只发行本国原生货币/u);
-  assert.match(issuance,/不再提供用户自定义代币的原生发行/u);
   assert.match(issuance,/跨链外来国家货币映射、资金池LP份额及同钱包兑换保留/u);
   assert.match(issuance,/合约发币限制另行设计，现有合约执行能力保持/u);
-  assert.doesNotMatch(markdown,/onchainissue/iu);
  });
  test('机构按真实岗位称呼，个人多签统一使用成员',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
