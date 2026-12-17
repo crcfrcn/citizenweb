@@ -314,24 +314,25 @@ if(platform!=='web'){
   assert.deepEqual(headings.filter(row=>/^7\.\d/u.test(row.title)).map(row=>[row.title,row.subtitle]),[
    ['7.1.简介','7.1. Overview'],['7.2.平台框架','7.2. Platform Framework'],
    ['7.3.注册局','7.3. registry'],['7.4.立法院','7.4. legislation'],
-   ['7.5.司法院','7.5. judicial'],['7.6.私权机构','7.6. private'],
+   ['7.5.司法院','7.5. judicial'],['7.6.私权机构','7.6. private'],['7.7.公民付','7.7. citizenpay'],
   ]);
   // 模块按Cargo包名、分组按目录名核对；发行边界单列政策说明。 / Match modules to Cargo names and groups to directories; list the currency issuance policy separately.
   // 覆盖第5章全部标题，不能只锁定发行模块而漏掉旧实体/投票别名。 / Cover every chapter-5 heading, rather than fixing only issuance modules while missing old entity/voting aliases.
   const chapter5Names={
-   '5':'Runtime','5.1':'genesis','5.2':'primitives','5.3':'votingengine',
-   '5.3.1':'engingcore','5.3.2':'internalvote','5.3.3':'jointvote','5.3.4':'legislationvote','5.3.5':'electionvote',
-   '5.4':'governance','5.4.1':'upgrade','5.4.2':'destroy','5.4.3':'grandpakey',
-   '5.5':'public','5.5.1':'legislation','5.5.2':'election',
-   '5.6':'entity','5.6.1':'entitybase','5.6.2':'privateentity','5.6.3':'publicentity',
-   '5.7':'issuance','5.7.1':'prbbankissue','5.7.2':'fullnodeissue','5.7.3':'citizenissue',
-   '5.7.4':'resolutionissue','5.7.5':'Scope of National Currency Issuance',
-   '5.8':'transaction','5.8.1':'onchain','5.8.2':'offchain','5.8.3':'multisig','5.8.4':'mldsa',
-   '5.8.5':'crosschain','5.8.6':'On-chain Exchange',
-   '5.9':'misc','5.9.1':'identity','5.9.2':'difficulty','5.9.3':'address','5.9.4':'square','5.9.5':'personal',
+   '5':'Runtime','5.1':'Genesis','5.2':'votingengine',
+   '5.2.1':'engingcore','5.2.2':'internalvote','5.2.3':'jointvote','5.2.4':'legislatevote','5.2.5':'citizenvote',
+   '5.3':'govern','5.3.1':'upgrade','5.3.2':'destroy','5.3.3':'manage',
+   '5.4':'public','5.4.1':'legislation','5.4.2':'election',
+   '5.5':'entity','5.5.1':'entitybase','5.5.2':'privateentity','5.5.3':'publicentity',
+   '5.6':'issuance','5.6.1':'prbbankissue','5.6.2':'fullnodeissue','5.6.3':'citizenissue',
+   '5.6.4':'resolutionissue','5.6.5':'Scope of National Currency Issuance',
+   '5.7':'transaction','5.7.1':'onchain','5.7.2':'offchain','5.7.3':'multisig',
+   '5.7.4':'crosschain','5.7.5':'Citizen Pay',
+   '5.8':'other','5.8.1':'identity','5.8.2':'difficulty','5.8.3':'personal',
   };
   assert.deepEqual(headings.filter(row=>/^5\./u.test(row.title)).map(row=>row.subtitle),
    Object.entries(chapter5Names).map(([number,name])=>`${number}. ${name}`));
+  assert.equal(headings.find(row=>row.subtitle==='5.3.3. manage')?.title,'5.3.3.管理模块');
   const toc=markdown.split('  <summary>5. 公民协议</summary>')[1].split('  </details>')[0];
   const links=[...toc.matchAll(/\]\(#([^)]+)\)/gu)].map(match=>match[1]);
   // 原始正文目录采用无标点锚点；官网另行生成自己的目录和带连字符的标题ID。 / The original text contents list uses punctuation-free anchors; the website independently generates its contents list and hyphenated heading IDs.
@@ -348,19 +349,23 @@ if(platform!=='web'){
    'admins','personaladmin','privateadmin','publicadmin','personalentity'];
   for(const name of stale)assert.ok(!markdown.includes(name),`旧模块名称残留：${name}`);
   assert.doesNotMatch(markdown,/公民\s*SDK|Citizen\s+SDK/iu);
-  for(const name of ['registry','legislation','judicial','private']){
+  assert.match(markdown,/^## 7\.3\.注册局<br><span class="whitepaper-heading-en">7\.3\. registry<\/span>$/mu);
+  for(const name of ['legislation','judicial','private']){
    assert.ok(markdown.includes(`The ${name} module`),`正文模块引用缺失：${name}`);
   }
   const onchina=markdown.split('## 4.4.链上中国')[1].split('## 4.5.')[0];
-  assert.ok(onchina.includes('four modules: registry, legislation, judicial, and private'));
-  assert.ok(markdown.includes('four modules: registry, legislation, judicial, and private'));
-  for(const name of ['internalvote','jointvote','legislationvote','electionvote'])assert.ok(markdown.includes(`| ${name} |`));
+  assert.ok(onchina.includes('modules including registry, legislation, judicial, private, and citizenpay'));
+  const citizenpay=markdown.split('## 7.7.公民付')[1].split('# 8.公民')[0];
+  assert.match(citizenpay,/收款项目/);
+  assert.match(citizenpay,/账户管理员逐笔发起和签署/);
+  assert.match(citizenpay,/由 Runtime 结算/);
+  for(const name of ['internalvote','jointvote','legislatevote','citizenvote'])assert.ok(markdown.includes(`| ${name} |`));
   // 国家司法院与联邦/市注册局是机构名称，不得被全局替换成软件模块ID。 / National Judicial Yuan and federal/municipal registries are institution names and must not be globally replaced with software-module IDs.
   for(const name of ['National Judicial Yuan','Federal Registry Bureau','City Registries'])assert.ok(markdown.includes(name),name);
  });
  test('全文机构、基金、币种和CID采用统一名称，不回流旧译名',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
-  assert.doesNotMatch(markdown,/\bCitizen\s+Coins?\b|identity\s+identification\s+code|Federal\s+Citizen\s+Safety\s+Fund|\bFederal\s+Registry\b(?!\s+Bureau)/iu);
+  assert.doesNotMatch(markdown,/\bCitizen\s+Coins?\b|identity\s+identification\s+code|Federal\s+Citizen\s+Safety\s+Fund|\bFederal\s+Registry\b(?!\s+(?:Bureau|Commissioner)\b)/iu);
   assert.ok(markdown.includes('Federal Citizen Security Fund'));
   assert.ok(markdown.includes('Federal Registry Bureau'));
   const rows=markdown.split('\n').filter(line=>line.startsWith('|')).map(line=>line.split('|').map(cell=>cell.trim()));
@@ -370,36 +375,43 @@ if(platform!=='web'){
  });
  test('基础库及业务模块明确实现边界，正文与目录同步',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
-  for(const [number,title] of [['5.2','协议基础库'],['5.5.2','公民选举'],['5.6.1','实体基础库'],['5.9.3','地址变更'],['5.9.4','广场与订阅'],['5.9.5','个人多签']]){
+  for(const [number,title] of [['5.1','创世模块'],['5.2.4','立法投票'],['5.3.3','管理模块'],['5.4.2','公民选举'],['5.5.1','实体基础库'],['5.7.4','跨链交易'],['5.7.5','公民付'],['5.8.3','个人多签'],['7.7','公民付']]){
    assert.ok(markdown.includes(`[${number}. ${title}](#${number.replaceAll('.','')}${title})`));
   }
-  const election=markdown.split('### 5.5.2.公民选举')[1].split('## 5.6.')[0];
+  const election=markdown.split('### 5.4.2.公民选举')[1].split('## 5.5.')[0];
   assert.match(election,/尚未提供独立业务调用、业务存储或事件/u);
-  assert.match(election,/electionvote/u);
-  assert.match(markdown,/完整地址库由链上中国的本地地址库维护/u);
-  assert.match(markdown,/文章正文和媒体文件保存在链下内容存储中/u);
-  assert.match(markdown,/签名取消后停止续扣/u);
-  assert.match(markdown,/不是独立业务pallet，不提供交易入口或业务存储/u);
-  const entity=markdown.split('## 5.6.实体模组')[1].split('## 5.7.发行模组')[0];
+  assert.match(election,/citizenvote/u);
+  assert.match(markdown,/地址目录由注册局平台按辖区维护/u);
+  assert.doesNotMatch(markdown,/^###+\s+5\.\d+\.\d+\.(?:地址变更|广场与订阅)/mu);
+  assert.doesNotMatch(markdown,/^(?:#{2,3} 5\.[^\n]*|\s*\[5\.[^\n]*)协议基础库/mu);
+  assert.doesNotMatch(markdown,/^(?:### 5\.\d+\.\d+\.\s*|\s*\[5\.\d+\.\d+\.\s*)(?:量子签名|链上兑换)/mu);
+  const crosschain=markdown.split('### 5.7.4.跨链交易')[1].split('### 5.7.5.公民付')[0];
+  assert.match(crosschain,/AssetConversion（29号）/u);
+  const genesis=markdown.split('## 5.1.创世模块')[1].split('## 5.2.投票引擎')[0];
+  assert.match(genesis,/`Genesis` 是 Runtime 的 18 号 pallet/u);
+  assert.match(genesis,/`runtime\/genesis` 提供全链共用的协议类型和常量/u);
+  const entity=markdown.split('## 5.5.实体模组')[1].split('## 5.6.发行模组')[0];
   assert.doesNotMatch(entity,/personal/u);
   assert.match(entity,/不独立保存链上业务状态，也不提供独立交易入口/u);
-  const personal=markdown.split('### 5.9.5.个人多签')[1].split('# 6.节点程序')[0];
+  const personal=markdown.split('### 5.8.3.个人多签')[1].split('# 6.节点程序')[0];
   assert.match(personal,/不以取得公民 CID 为创建或参与条件/u);
   assert.match(personal,/neither creation nor participation requires a citizen CID/u);
-  const issuance=markdown.split('### 5.7.5.国家货币发行边界')[1].split('## 5.8.')[0];
+  const issuance=markdown.split('### 5.6.5.国家货币发行边界')[1].split('## 5.7.')[0];
   assert.match(issuance,/链级原生发行业务只发行本国原生货币/u);
   assert.match(issuance,/跨链外来国家货币映射、资金池LP份额及同钱包兑换保留/u);
   assert.match(issuance,/合约发币限制另行设计，现有合约执行能力保持/u);
  });
  test('机构按真实岗位称呼，个人多签统一使用成员',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
-  assert.doesNotMatch(markdown,/管理员|\badministrators?\b/iu);
-  for(const role of ['国家储委会委员','省储委会委员','省储行董事','省专员','首席大法官','次席大法官','护宪大法官'])assert.ok(markdown.includes(role),role);
-  assert.ok(markdown.includes('个人多签成员'));
+  assert.doesNotMatch(markdown,/省专员|PROVINCE_COMMISSIONER_/u);
+  for(const role of ['国家储委会委员','省储委会委员','省储行董事','联邦注册局专员','市注册局专员','系统管理员','账户管理员','首席大法官','次席大法官','护宪大法官'])assert.ok(markdown.includes(role),role);
+  const personal=markdown.split('### 5.8.3.个人多签')[1].split('# 6.节点程序')[0];
+  assert.match(personal,/个人多签成员|初始成员全签/u);
+  assert.doesNotMatch(personal,/管理员|\badministrators?\b/iu);
  });
  test('白皮书四个国家储委会账户与公开协议账户夹具一致',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
-  // 固定公开账户夹具对应 primitives/src/china/china_cb.rs；不读取或生成私钥。 / Fixed public-account fixtures correspond to primitives/src/china/china_cb.rs; neither read nor generate private keys.
+  // 固定公开账户夹具对应 runtime/genesis/country/country_cb.rs；不读取或生成私钥。 / Fixed public-account fixtures correspond to runtime/genesis/country/country_cb.rs; neither read nor generate private keys.
   const accounts=[
    ['国家储委会主账户','7c0c099ee4df10c5bd3f618ddf132b6d15390fa27d2c1369f70aeb6b5f3907e5'],
    ['国家储委会公民付账户','fabe3c11d600221ab4156ebaae3c00c8efae939442f4cd1a764cfdf62461a387'],
@@ -420,13 +432,13 @@ if(platform!=='web'){
  });
  test('发行与销毁英文标题使用实际模块名，重复字段一致',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
-  const groups=[['genesis','3.1','5.1'],['prbbankissue','3.2','5.7.1'],
-   ['fullnodeissue','3.3','5.7.2'],['citizenissue','3.4','5.7.3'],
-   ['resolutionissue','3.6','5.7.4'],['destroy','3.7','5.4.2']];
+  const groups=[['genesis','3.1'],['Genesis','5.1'],['prbbankissue','3.2','5.6.1'],
+   ['fullnodeissue','3.3','5.6.2'],['citizenissue','3.4','5.6.3'],
+   ['resolutionissue','3.6','5.6.4'],['destroy','3.7','5.3.2']];
   for(const [name,...numbers] of groups)for(const number of numbers){
    assert.ok(markdown.includes(`class="whitepaper-heading-en">${number}. ${name}</span>`),`${number}: ${name}`);
   }
-  assert.doesNotMatch(markdown,/provincialbank-interest|fullnode-issuance|citizen-issuance|resolution-issuance|resolution-destroy/u);
+  assert.doesNotMatch(markdown,/class="whitepaper-heading-en">\d+(?:\.\d+)*\. (?:provincialbank-interest|fullnode-issuance|citizen-issuance|resolution-issuance|resolution-destroy)<\/span>/u);
   // 两和基金由创世配置写入，没有独立发行模块，保留基金名称，不虚构模块标识。 / The Reconciliation Fund is populated by genesis configuration and has no separate issuance module; retain the fund name without inventing a module identifier.
   assert.ok(markdown.includes('class="whitepaper-heading-en">3.5. Reconciliation Fund Issuance</span>'));
  });
