@@ -299,7 +299,7 @@ if(platform!=='web'){
    assert.equal(existsSync(join(root,'frontend/assets',name)),false);
   }
  });
- test('实际白皮书目录完整覆盖Runtime与链上中国模块名称合同',async()=>{
+ test('实际白皮书目录覆盖公民协议、链上应用、链上中国和公民产品',async()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
   const source=readFileSync(join(root,'frontend/pages/Whitepaper.tsx'),'utf8');
   const functions=source.slice(source.indexOf('function cleanMarkdownText'),source.indexOf('function buildTocTree'));
@@ -311,32 +311,51 @@ if(platform!=='web'){
    const number=/^\d+(?:\.\d+)*/u.exec(row.title)?.[0];
    if(number)assert.equal(/^\d+(?:\.\d+)*/u.exec(row.subtitle)?.[0],number,row.title);
   }
-  assert.deepEqual(headings.filter(row=>/^7\.\d/u.test(row.title)).map(row=>[row.title,row.subtitle]),[
-   ['7.1.简介','7.1. Overview'],['7.2.平台框架','7.2. Platform Framework'],
-   ['7.3.注册局','7.3. registry'],['7.4.立法院','7.4. legislation'],
-   ['7.5.司法院','7.5. judicial'],['7.6.私权机构','7.6. private'],['7.7.公民付','7.7. citizenpay'],
+  assert.deepEqual(headings.filter(row=>/^(?:7|8|9)\.\d/u.test(row.title)).map(row=>[row.title,row.subtitle]),[
+   ['7.1.简介','7.1. Overview'],['7.2.框架','7.2. Framework'],
+   ['7.3.个人应用','7.3. Personal App'],['7.4.私权机构','7.4. Private Institutions'],
+   ['7.5.途遇餐饮','7.5. Tuyu Food'],['7.6.途遇酒店','7.6. Tuyu Hotel'],
+   ['7.7.途遇活动','7.7. Tuyu Activities'],['7.8.途遇票务','7.8. Tuyu Ticketing'],
+   ['7.9.途遇厂家','7.9. Tuyu Factory'],
+   ['8.1.简介','8.1. Overview'],['8.2.框架','8.2. Framework'],
+   ['8.3.注册局','8.3. registry'],['8.4.立法院','8.4. legislation'],
+   ['8.5.司法院','8.5. judicial'],['8.6.公民付','8.6. citizenpay'],
+   ['9.1.公民','9.1. CitizenApp'],['9.2.公民钱包','9.2. CitizenWallet'],
+   ['9.3.公民服务端','9.3. CitizenServe'],['9.4.公民软件包','9.4. CitizenSDK'],
+   ['9.5.途遇','9.5. Tuyu'],['9.6.途遇员工端','9.6. Tuyu Staff'],
+   ['9.7.途遇司机端','9.7. Tuyu Driver'],['9.8.途遇服务端','9.8. Tuyu Serve'],
   ]);
+  for(const [number,title] of [['4.4','链上应用'],['4.5','链上中国'],['4.6','以太坊兼容'],
+   ['5.2','投票模组'],['5.2.1','投票引擎']]){
+   assert.ok(headings.some(row=>row.title===`${number}.${title}`),title);
+  }
   // 模块按Cargo包名、分组按目录名核对；发行边界单列政策说明。 / Match modules to Cargo names and groups to directories; list the currency issuance policy separately.
   // 覆盖第5章全部标题，不能只锁定发行模块而漏掉旧实体/投票别名。 / Cover every chapter-5 heading, rather than fixing only issuance modules while missing old entity/voting aliases.
   const chapter5Names={
-   '5':'Runtime','5.1':'Genesis','5.2':'votingengine',
-   '5.2.1':'engingcore','5.2.2':'internalvote','5.2.3':'jointvote','5.2.4':'legislatevote','5.2.5':'citizenvote',
+   '5':'Runtime','5.1':'Genesis','5.2':'vote',
+   '5.2.1':'voteengine','5.2.2':'internalvote','5.2.3':'jointvote','5.2.4':'legislatevote','5.2.5':'citizenvote',
    '5.3':'govern','5.3.1':'upgrade','5.3.2':'destroy','5.3.3':'manage',
    '5.4':'public','5.4.1':'legislation','5.4.2':'election',
    '5.5':'entity','5.5.1':'entitybase','5.5.2':'privateentity','5.5.3':'publicentity',
    '5.6':'issuance','5.6.1':'prbbankissue','5.6.2':'fullnodeissue','5.6.3':'citizenissue',
    '5.6.4':'resolutionissue','5.6.5':'Scope of National Currency Issuance',
-   '5.7':'transaction','5.7.1':'onchain','5.7.2':'offchain','5.7.3':'multisig',
+   '5.7':'trade','5.7.1':'onchain','5.7.2':'offchain','5.7.3':'multisig',
    '5.7.4':'crosschain','5.7.5':'Citizen Pay',
    '5.8':'other','5.8.1':'identity','5.8.2':'difficulty','5.8.3':'personal',
   };
   assert.deepEqual(headings.filter(row=>/^5\./u.test(row.title)).map(row=>row.subtitle),
    Object.entries(chapter5Names).map(([number,name])=>`${number}. ${name}`));
   assert.equal(headings.find(row=>row.subtitle==='5.3.3. manage')?.title,'5.3.3.管理模块');
-  const toc=markdown.split('  <summary>5. 公民协议</summary>')[1].split('  </details>')[0];
-  const links=[...toc.matchAll(/\]\(#([^)]+)\)/gu)].map(match=>match[1]);
-  // 原始正文目录采用无标点锚点；官网另行生成自己的目录和带连字符的标题ID。 / The original text contents list uses punctuation-free anchors; the website independently generates its contents list and hyphenated heading IDs.
-  assert.deepEqual(links,headings.filter(row=>/^5\.\d/u.test(row.title)).map(row=>row.title.replaceAll('.','')));
+  // 原始正文目录采用无标点锚点，官网另行生成带连字符的标题 ID。
+  for(const [chapter,title] of [[4,'技术架构'],[5,'公民协议'],[7,'链上应用'],[8,'链上中国'],[9,'公民']]){
+   const toc=markdown.split(`  <summary>${chapter}. ${title}</summary>`)[1].split('  </details>')[0];
+   const links=[...toc.matchAll(/\]\(#([^)]+)\)/gu)].map(match=>match[1]);
+   const content=headings.filter(row=>row.title.startsWith(`${chapter}.`) && /^\d+\.\d/u.test(row.title));
+   assert.deepEqual(links,content.map(row=>row.title.replaceAll('.','')));
+   for(const link of links.filter(link=>/^(?:4[456]|52(?:投票模组|1投票引擎)|[789]\d)/u.test(link))){
+    assert.equal(markdown.split(`<a id="${link}"></a>`).length,2,link);
+   }
+  }
   assert.doesNotMatch(markdown,/Citizen Protocol|Node Software|Off-Chain Clearing Banks|节点设置页|runtime\/primitives\/cid\/|runtime_upgrade\.rs|non-unanimous|非全票或超期/u);
   for(const title of ['4.2. Runtime','5. Runtime','4.3. Node','6. Node','6.5. OffChain Clearing Banks'])assert.ok(headings.some(row=>row.subtitle===title),title);
  });
@@ -349,13 +368,13 @@ if(platform!=='web'){
    'admins','personaladmin','privateadmin','publicadmin','personalentity'];
   for(const name of stale)assert.ok(!markdown.includes(name),`旧模块名称残留：${name}`);
   assert.doesNotMatch(markdown,/公民\s*SDK|Citizen\s+SDK/iu);
-  assert.match(markdown,/^## 7\.3\.注册局<br><span class="whitepaper-heading-en">7\.3\. registry<\/span>$/mu);
-  for(const name of ['legislation','judicial','private']){
+  assert.match(markdown,/^## 8\.3\.注册局<br><span class="whitepaper-heading-en">8\.3\. registry<\/span>$/mu);
+  for(const name of ['legislation','judicial','private-institution']){
    assert.ok(markdown.includes(`The ${name} module`),`正文模块引用缺失：${name}`);
   }
-  const onchina=markdown.split('## 4.4.链上中国')[1].split('## 4.5.')[0];
-  assert.ok(onchina.includes('modules including registry, legislation, judicial, private, and citizenpay'));
-  const citizenpay=markdown.split('## 7.7.公民付')[1].split('# 8.公民')[0];
+  const onstate=markdown.split('## 4.5.链上中国')[1].split('## 4.6.')[0];
+  assert.ok(onstate.includes('registry, legislation, judicial, and Citizen Pay modules'));
+  const citizenpay=markdown.split('## 8.6.公民付')[1].split('# 9.公民')[0];
   assert.match(citizenpay,/收款项目/);
   assert.match(citizenpay,/账户管理员逐笔发起和签署/);
   assert.match(citizenpay,/由 Runtime 结算/);
@@ -375,7 +394,7 @@ if(platform!=='web'){
  });
  test('基础库及业务模块明确实现边界，正文与目录同步',()=>{
   const markdown=readFileSync(join(whitepaperRoot,'CitizenChainWhitepaper.md'),'utf8');
-  for(const [number,title] of [['5.1','创世模块'],['5.2.4','立法投票'],['5.3.3','管理模块'],['5.4.2','公民选举'],['5.5.1','实体基础库'],['5.7.4','跨链交易'],['5.7.5','公民付'],['5.8.3','个人多签'],['7.7','公民付']]){
+  for(const [number,title] of [['5.1','创世模块'],['5.2.4','立法投票'],['5.3.3','管理模块'],['5.4.2','公民选举'],['5.5.1','实体基础库'],['5.7.4','跨链交易'],['5.7.5','公民付'],['5.8.3','个人多签'],['8.6','公民付']]){
    assert.ok(markdown.includes(`[${number}. ${title}](#${number.replaceAll('.','')}${title})`));
   }
   const election=markdown.split('### 5.4.2.公民选举')[1].split('## 5.5.')[0];
@@ -387,7 +406,7 @@ if(platform!=='web'){
   assert.doesNotMatch(markdown,/^(?:### 5\.\d+\.\d+\.\s*|\s*\[5\.\d+\.\d+\.\s*)(?:量子签名|链上兑换)/mu);
   const crosschain=markdown.split('### 5.7.4.跨链交易')[1].split('### 5.7.5.公民付')[0];
   assert.match(crosschain,/AssetConversion（29号）/u);
-  const genesis=markdown.split('## 5.1.创世模块')[1].split('## 5.2.投票引擎')[0];
+  const genesis=markdown.split('## 5.1.创世模块')[1].split('## 5.2.投票模组')[0];
   assert.match(genesis,/`Genesis` 是 Runtime 的 18 号 pallet/u);
   assert.match(genesis,/`runtime\/genesis` 提供全链共用的协议类型和常量/u);
   const entity=markdown.split('## 5.5.实体模组')[1].split('## 5.6.发行模组')[0];

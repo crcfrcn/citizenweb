@@ -53,7 +53,7 @@
 
 ## 内容从哪里来
 
-- **白皮书：** 唯一正文在公民链仓库根目录的 `CitizenChainWhitepaper.md`，配图位于该仓库 `assets/icons/`。Vite 通过 `@citizenchain` 别名打包，不另维护官网正文副本。
+- **白皮书：** 唯一正文在公民链仓库根目录的 `CitizenChainWhitepaper.md`，配图位于该仓库 `assets/icons/`。目录随正文标题生成，可定位到管理模块、跨链交易及链上中国的公民付章节。Vite 通过 `@citizenchain` 别名打包，不另维护官网正文副本。
 - **公民宪法：** 页面通过 `/constitution/data` 读取配套 Worker 的数据。Worker 负责自身的链读取和缓存流程，前端展示结果；静态介绍与实际链上正文分别处理。
 - **产品下载：** 按页面配置提供商店链接，或从公民链正式 Release 查询平台附件。
 

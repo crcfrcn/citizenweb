@@ -52,7 +52,7 @@ const pallets = [
   },
   {
     name: '投票引擎',
-    module: 'votingengine',
+    module: 'vote',
     desc: '四种投票引擎：内部投票、联合投票、立法投票、选举投票，链上透明计票',
   },
   {
